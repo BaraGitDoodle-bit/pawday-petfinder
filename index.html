@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawDay — AI Fur Good</title><style>
+body{font-family:system-ui;margin:0;background:#fff8f0;color:#222}main{max-width:880px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 12px #0001}
+label{display:block;margin:12px 0}input[type=range]{width:100%}button{background:#e8590c;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+.big{font-size:42px;font-weight:800}.muted{color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+</style></head><body><main>
+<h1>🐾 PawDay</h1><p>Turn a daily pet-lover moment into a funded day of food, rescue &amp; vet care.
+An on-device ML model picks the right ask for each pet story — near-zero hosting &amp; inference cost.</p>
+<div class="grid"><section class="card"><h2>Today's pet</h2>
+<label>Name <input id="name" value="Mochi"></label>
+<label>Species <select id="dog"><option value="1">Dog</option><option value="0">Cat</option></select></label>
+<label>Urgency <input type="range" id="urgency" min="0" max="100" value="80"></label>
+<label>Photo quality <input type="range" id="photo" min="0" max="100" value="75"></label>
+<label>Story strength <input type="range" id="story" min="0" max="100" value="60"></label>
+<label>Days waiting (0–180) <input type="range" id="wait" min="0" max="180" value="90"></label>
+<label>Community engagement <input type="range" id="engagement" min="0" max="100" value="55"></label>
+<label>Age (years) <input type="range" id="age" min="0" max="15" value="3"></label>
+<label>Your PawDay streak (days) <input type="range" id="streak" min="0" max="30" value="7"></label>
+</section>
+<section class="card"><h2>Model recommendation</h2>
+<div class="big" id="prob">–</div><p class="muted">predicted donation propensity (demo model, synthetic training data)</p>
+<p>Suggested ask: <b id="ask">–</b> · Expected value / visitor: <b id="ev">–</b></p>
+<p id="why"></p>
+<button id="donate">Sponsor this PawDay (demo)</button>
+<p id="receipt" role="status"></p>
+<p class="muted">Demo checkout only — no real payment is processed. In production this plugs into the shelter's payment link; funds go directly to the rescuer.</p>
+</section></div>
+<section class="card"><h2>Why it raises more, for ~$0</h2>
+<ul><li><b>Right-sized asks:</b> propensity-tiered $3/$8/$15 instead of one flat button (simulated +39% revenue/visitor vs flat $5 — see notebook).</li>
+<li><b>Daily streaks:</b> a 30-second daily pet moment keeps donors returning; streak is a model feature.</li>
+<li><b>Budget deployment:</b> 8-feature logistic regression runs in your browser. Static hosting, no API keys, ~$0 inference per 1,000 users.</li>
+<li><b>Abuse guard:</b> production adds rate limits + verified-engagement weighting before streaks count toward funding.</li></ul>
+<p class="muted">Built for PetFinder.my × Kaggle “AI Fur Good”. No PetFinder.my scraping; demo data is synthetic and labelled as such.</p></section>
+</main><script>
+const M={mean:[0.3968,0.6008,0.5010,0.3297,0.3986,0.4976,0.4017,0.3307],
+std:[0.2007,0.1992,0.2247,0.1779,0.2008,0.5,0.2009,0.2010],
+w:[0.3546,0.2998,0.1413,0.1148,0.2429,0.1071,-0.0833,0.1825],b:-1.1081};
+const $=id=>document.getElementById(id);
+function features(){return [$('urgency').value/100,$('photo').value/100,$('story').value/100,
+ Math.min($('wait').value/180,1),$($('engagement')?'engagement':'engagement').value/100,
+ +$('dog').value,Math.min($('age').value/15,1),Math.min($('streak').value/30,1)];}
+function update(){const x=features();let z=M.b;const contrib=x.map((v,i)=>M.w[i]*(v-M.mean[i])/M.std[i]);
+ contrib.forEach(c=>z+=c);const p=1/(1+Math.exp(-z));
+ const ask=p>0.45?15:p>0.25?8:3;
+ $('prob').textContent=Math.round(p*100)+'%';
+ $('ask').textContent='$'+ask; $('ev').textContent='$'+(p*ask).toFixed(2);
+ const names=['urgency','photo quality','story','waiting time','engagement','species','age','your streak'];
+ const top=contrib.map((c,i)=>[c,names[i]]).sort((a,b)=>b[0]-a[0]).slice(0,2);
+ $('why').textContent='Top drivers: '+top.map(t=>t[1]).join(' + ')+'.';
+ return{ask,p};}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update();
+$('donate').onclick=()=>{const{ask}=update();
+ $('receipt').textContent=`Demo receipt: $${ask} PawDay for ${$('name').value||'this pet'} — covers ~${Math.max(1,Math.round(ask/3))} day(s) of food & care. No real payment processed.`;};
+</script></body></html>
