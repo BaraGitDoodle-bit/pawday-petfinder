@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:12,000
+PawDay: momen hewan harian yang mendanai satu hari perawatan.
+
+2
+00:00:12,000 --> 00:00:30,000
+Tombol Donasi yang datar mengabaikan hal yang membuat tiap cerita hewan berhasil.
+
+3
+00:00:30,000 --> 00:00:48,000
+Satu hewan per hari. Streak membuat donatur kembali lagi.
+
+4
+00:00:48,000 --> 00:01:06,000
+Delapan fitur, regresi logistik, sepenuhnya di perangkat pengguna.
+
+5
+00:01:06,000 --> 00:01:26,000
+Demo menampilkan probabilitas, nominal saran, dan alasannya - seketika.
+
+6
+00:01:26,000 --> 00:01:46,000
+AUC uji 0,678 pada data sintetis - dilabeli apa adanya, tidak dilebihkan.
+
+7
+00:01:46,000 --> 00:02:02,000
+Nominal bertingkat mensimulasikan $1,82 berbanding $1,31 per pengunjung.
+
+8
+00:02:02,000 --> 00:02:20,000
+Sekitar nol dolar per seribu pengguna, berbanding $160 terkumpul secara konservatif.
+
+9
+00:02:20,000 --> 00:02:36,000
+Model kecil, kebiasaan harian, hari-hari perawatan yang terdanai. Terima kasih.
+

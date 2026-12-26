@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:12,000
+PawDay: a daily pet moment that funds a day of care.
+
+2
+00:00:12,000 --> 00:00:30,000
+A flat Donate button ignores what makes each pet story convert.
+
+3
+00:00:30,000 --> 00:00:48,000
+One pet a day. A streak keeps donors coming back.
+
+4
+00:00:48,000 --> 00:01:06,000
+Eight features, logistic regression, entirely on-device.
+
+5
+00:01:06,000 --> 00:01:26,000
+The demo shows the propensity, the ask, and why - instantly.
+
+6
+00:01:26,000 --> 00:01:46,000
+Test AUC 0.678 on synthetic data - labelled as such, not oversold.
+
+7
+00:01:46,000 --> 00:02:02,000
+Tiered asks simulate $1.82 versus $1.31 per visitor.
+
+8
+00:02:02,000 --> 00:02:20,000
+About zero dollars per thousand users, versus $160 raised conservatively.
+
+9
+00:02:20,000 --> 00:02:36,000
+Small model, daily habit, funded days of care. Thank you.
+
